@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LumiSpa Studio — Game Nặn Mụn &amp; Chăm Sóc Da</title>
+  <style>
+    :root {
+      --bg-top: #fff5f8;
+      --bg-bottom: #e8f8f5;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --ink: #2b2633;
+      --muted: #6f687a;
+      --accent: #f27da4;
+      --accent-dark: #d95b85;
+      --mint: #53b8a0;
+      --border: rgba(43, 38, 51, 0.1);
+      --shadow: 0 18px 45px rgba(85, 55, 78, 0.12);
+      --skin-base: #fff3ee;
+      --skin-shadow: #f3d5cb;
+      --skin-blush: #ff9cb8;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255, 182, 206, 0.45), transparent 36%),
+        radial-gradient(circle at 88% 20%, rgba(152, 232, 214, 0.45), transparent 38%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 32px;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff96b7, #7ad8c2);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 22px;
+      box-shadow: 0 8px 20px rgba(242, 125, 164, 0.3);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(43, 38, 51, 0.05);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(217, 91, 133, 0.28);
+    }
+
+    .btn-ghost {
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost.active {
+      background: #e2f7f1;
+      border-color: var(--mint);
+      color: #166654;
+    }
+
+    .workspace {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr) 240px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 980px) {
+      .tools-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+    }
+
+    .tool-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.16s ease;
+      box-shadow: 0 4px 12px rgba(43, 38, 51, 0.04);
+    }
+
+    .tool-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(242, 125, 164, 0.35);
+    }
+
+    .tool-btn.active {
+      background: #fff0f5;
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(242, 125, 164, 0.2);
+    }
+
+    .tool-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #fdf3f7;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .tool-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .tool-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .stage-wrap {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7fa 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .status-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #f1eaf0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff8fb3, #53b8a0);
+      transition: width 0.35s ease;
+      border-radius: 999px;
+    }
+
+    .face-canvas-box {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 4 / 4.6;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #fff0f5 75%, #ffe6ef 100%);
+      overflow: hidden;
+      cursor: none;
+      touch-action: none;
+    }
+
+    .face-canvas-box.default-cursor {
+      cursor: default;
+    }
+
+    svg#faceSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .loupe-ring {
+      position: fixed;
+      pointer-events: none;
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 30px rgba(43, 38, 51, 0.25), inset 0 0 18px rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%) scale(1.22);
+      z-index: 40;
+      display: none;
+      overflow: hidden;
+    }
+
+    .tool-cursor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      transform: translate(-18%, -18%);
+      display: none;
+      filter: drop-shadow(0 8px 14px rgba(43, 38, 51, 0.25));
+      transition: transform 0.08s ease;
+    }
+
+    .tool-cursor.working {
+      transform: translate(-28%, -8%) rotate(-16deg) scale(0.95);
+    }
+
+    .floating-pop {
+      position: fixed;
+      pointer-events: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #d95b85;
+      text-shadow: 0 2px 8px rgba(255, 255, 255, 0.95);
+      z-index: 60;
+      animation: floatUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(1.18); }
+    }
+
+    .legend-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 9px;
+      font-size: 0.84rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #fff;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(43, 38, 51, 0.06);
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .tip-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #f3fbf8;
+      border: 1px solid rgba(83, 184, 160, 0.25);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #21574a;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2b2633;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .pimple-group {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .pimple-group:hover {
+      filter: brightness(1.04);
+    }
+
+    .suction-ring {
+      fill: none;
+      stroke: #53b8a0;
+      stroke-width: 3;
+      stroke-dasharray: 6 4;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">✨</div>
+      <div>
+        <h1>LumiSpa Studio</h1>
+        <p class="subtitle">Trò chơi nặn mụn &amp; chăm sóc da thư giãn</p>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="pill">⭐ Điểm: <span id="scoreVal">0</span></div>
+      <div class="pill">🔥 Combo: <span id="comboVal">x1</span></div>
+      <div class="pill">🧴 Mụn còn: <span id="remainVal">0</span></div>
+      <button class="btn btn-ghost" id="loupeBtn" type="button">🔍 Kính lúp</button>
+      <button class="btn btn-ghost active" id="soundBtn" type="button">🔊 ASMR</button>
+      <button class="btn btn-primary" id="resetBtn" type="button">↻ Da mới</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel">
+      <h2>Bộ dụng cụ Spa</h2>
+      <div class="tools-grid" id="toolsList"></div>
+    </aside>
+
+    <section class="stage-wrap">
+      <div class="status-bar">
+        <span id="skinStatusText">Độ sạch da: 0%</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="cleanBar"></div>
+        </div>
+        <span id="moodText">Biểu cảm: Nhăn nhẹ 😣</span>
+      </div>
+
+      <div class="face-canvas-box" id="faceBox">
+        <svg id="faceSvg" viewBox="0 0 540 620" aria-label="Khuôn mặt nhân vật da trắng có mụn">
+          <defs>
+            <radialGradient id="skinGrad" cx="50%" cy="38%" r="62%">
+              <stop offset="0%" stop-color="#fffaf7" />
+              <stop offset="68%" stop-color="#fff1eb" />
+              <stop offset="100%" stop-color="#f5d8cf" />
+            </radialGradient>
+            <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff8fb1" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#ff8fb1" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#5a4559" />
+              <stop offset="100%" stop-color="#372838" />
+            </linearGradient>
+            <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+
+          <!-- Tóc sau -->
+          <path d="M115 220 C105 90, 435 90, 425 220 L452 510 C410 535, 360 525, 345 495 L195 495 C180 525, 130 535, 88 510 Z" fill="url(#hairGrad)" />
+
+          <!-- Cổ & vai áo -->
+          <path d="M225 435 L225 545 C225 570, 315 570, 315 545 L315 435 Z" fill="#f7dcd3" />
+          <path d="M110 620 C125 535, 195 515, 270 515 C345 515, 415 535, 430 620 Z" fill="#ffe6ef" />
+
+          <!-- Tai -->
+          <ellipse cx="132" cy="312" rx="22" ry="38" fill="#ffe9e2" stroke="#ecc7bc" stroke-width="2" />
+          <ellipse cx="408" cy="312" rx="22" ry="38" fill="#ffe9e2" stroke="#ecc7bc" stroke-width="2" />
+
+          <!-- Khuôn mặt da trắng -->
+          <path id="faceShape"
+                d="M142 235 C142 125, 398 125, 398 235 C398 355, 365 468, 270 492 C175 468, 142 355, 142 235 Z"
+                fill="url(#skinGrad)"
+                stroke="#edd0c6"
+                stroke-width="3" />
+
+          <!-- Má hồng -->
+          <ellipse cx="195" cy="336" rx="34" ry="18" fill="url(#blushGrad)" />
+          <ellipse cx="345" cy="336" rx="34" ry="18" fill="url(#blushGrad)" />
+
+          <!-- Mái tóc -->
+          <path d="M136 245 C142 125, 398 125, 404 245 C372 192, 336 178, 305 225 C288 184, 254 182, 232 228 C202 184, 168 196, 136 245 Z" fill="url(#hairGrad)" />
+
+          <!-- Lông mày -->
+          <path id="browLeft" d="M178 265 Q206 250 234 264" fill="none" stroke="#473447" stroke-width="6" stroke-linecap="round" />
+          <path id="browRight" d="M306 264 Q334 250 362 265" fill="none" stroke="#473447" stroke-width="6" stroke-linecap="round" />
+
+          <!-- Mắt -->
+          <g id="eyeLeft">
+            <ellipse cx="206" cy="296" rx="18" ry="14" fill="#fff" />
+            <circle cx="206" cy="297" r="10" fill="#3a2c42" />
+            <circle cx="202" cy="293" r="3.8" fill="#fff" />
+          </g>
+          <g id="eyeRight">
+            <ellipse cx="334" cy="296" rx="18" ry="14" fill="#fff" />
+            <circle cx="334" cy="297" r="10" fill="#3a2c42" />
+            <circle cx="330" cy="293" r="3.8" fill="#fff" />
+          </g>
+
+          <!-- Mũi -->
+          <path d="M270 302 L263 340 Q270 347 279 340" fill="none" stroke="#dfb5a8" stroke-width="3.5" stroke-linecap="round" />
+
+          <!-- Miệng -->
+          <path id="mouth" d="M244 394 Q270 408 296 394" fill="none" stroke="#d46a87" stroke-width="4.5" stroke-linecap="round" />
+
+          <!-- Lớp ửng đỏ sau khi nặn -->
+          <g id="rednessLayer"></g>
+
+          <!-- Lớp mụn -->
+          <g id="pimplesLayer"></g>
+
+          <!-- Lớp miếng dán mụn -->
+          <g id="patchesLayer"></g>
+
+          <!-- Lớp hiệu ứng hạt bắn / bọt -->
+          <g id="fxLayer"></g>
+        </svg>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Phân loại mụn</h2>
+      <ul class="legend-list">
+        <li class="legend-item"><span class="dot" style="background:#3a353f;"></span><div><strong>Mụn đầu đen</strong><br><span style="color:var(--muted);font-size:0.76rem;">Dùng Máy hút hoặc Cây nặn</span></div></li>
+        <li class="legend-item"><span class="dot" style="background:#fff4d6;"></span><div><strong>Mụn đầu trắng</strong><br><span style="color:var(--muted);font-size:0.76rem;">Dùng Cây nặn vòng tròn</span></div></li>
+        <li class="legend-item"><span class="dot" style="background:#ff6b8b;"></span><div><strong>Mụn bọc / mủ</strong><br><span style="color:var(--muted);font-size:0.76rem;">Nặn 2 nhịp rồi sát khuẩn</span></div></li>
+        <li class="legend-item"><span class="dot" style="background:#e9d69b;"></span><div><strong>Nhân trồi / sợi bã</strong><br><span style="color:var(--muted);font-size:0.76rem;">Dùng Nhíp gắp dứt điểm</span></div></li>
+      </ul>
+
+      <div class="tip-box">
+        <strong>Mẹo chơi nhanh:</strong><br />
+        • Nặn xong nhớ dùng <strong>Bông sát khuẩn</strong> để giảm đỏ &amp; x2 điểm.<br />
+        • Dùng <strong>Miếng dán ngôi sao</strong> lên nốt vừa xử lý để khóa ẩm.<br />
+        • Bật <strong>Kính lúp</strong> để soi kỹ vùng cánh mũi &amp; cằm.
+      </div>
+    </aside>
+  </main>
+
+  <div class="loupe-ring" id="loupeRing"></div>
+  <div class="tool-cursor" id="toolCursor"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TOOLS = [
+      { id: "extractor", name: "Cây nặn mụn", desc: "Ép đầu đen & trắng", icon: "⭕" },
+      { id: "tweezers",  name: "Nhíp gắp",      desc: "Gắp nhân & sợi bã",   icon: "🥢" },
+      { id: "suction",   name: "Máy hút mụn",   desc: "Hút chân không vùng", icon: "💨" },
+      { id: "pad",       name: "Bông sát khuẩn",desc: "Làm dịu & giảm đỏ",   icon: "🧴" },
+      { id: "patch",     name: "Miếng dán mụn", desc: "Dán bảo vệ ngôi sao", icon: "⭐" }
+    ];
+
+    const PIMPLE_TEMPLATES = [
+      { id: "p1",  x: 256, y: 325, r: 7.5,  type: "blackhead",  stage: 0 },
+      { id: "p2",  x: 284, y: 329, r: 7.0,  type: "blackhead",  stage: 0 },
+      { id: "p3",  x: 270, y: 348, r: 8.5,  type: "filament",   stage: 0 },
+      { id: "p4",  x: 205, y: 356, r: 10.5, type: "cystic",     stage: 0 },
+      { id: "p5",  x: 336, y: 352, r: 11.0, type: "cystic",     stage: 0 },
+      { id: "p6",  x: 238, y: 432, r: 9.0,  type: "whitehead",  stage: 0 },
+      { id: "p7",  x: 272, y: 452, r: 10.0, type: "whitehead",  stage: 0 },
+      { id: "p8",  x: 304, y: 430, r: 8.0,  type: "blackhead",  stage: 0 },
+      { id: "p9",  x: 242, y: 215, r: 9.5,  type: "whitehead",  stage: 0 },
+      { id: "p10", x: 292, y: 206, r: 10.5, type: "cystic",     stage: 0 },
+      { id: "p11", x: 332, y: 224, r: 7.5,  type: "filament",   stage: 0 },
+      { id: "p12", x: 184, y: 326, r: 8.5,  type: "whitehead",  stage: 0 },
+      { id: "p13", x: 358, y: 322, r: 7.5,  type: "blackhead",  stage: 0 },
+      { id: "p14", x: 270, y: 244, r: 7.0,  type: "blackhead",  stage: 0 }
+    ];
+
+    let state = {
+      tool: "extractor",
+      score: 0,
+      combo: 1,
+      loupe: false,
+      sound: true,
+      pimples: [],
+      redness: [],
+      patches: []
+    };
+
+    let audioCtx = null;
+
+    const toolsListEl = document.getElementById("toolsList");
+    const pimplesLayer = document.getElementById("pimplesLayer");
+    const rednessLayer = document.getElementById("rednessLayer");
+    const patchesLayer = document.getElementById("patchesLayer");
+    const fxLayer = document.getElementById("fxLayer");
+    const faceBox = document.getElementById("faceBox");
+    const faceSvg = document.getElementById("faceSvg");
+    const toolCursor = document.getElementById("toolCursor");
+    const loupeRing = document.getElementById("loupeRing");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 1650);
+    }
+
+    function playPop(freq = 520, duration = 0.08, type = "triangle") {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.35, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function renderTools() {
+      toolsListEl.innerHTML = "";
+      TOOLS.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tool-btn" + (state.tool === t.id ? " active" : "");
+        btn.innerHTML = `
+          <div class="tool-icon">${t.icon}</div>
+          <div>
+            <div class="tool-name">${t.name}</div>
+            <div class="tool-desc">${t.desc}</div>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          state.tool = t.id;
+          toolCursor.textContent = t.icon;
+          toolCursor.style.fontSize = "34px";
+          renderTools();
+          showToast("Đã chọn: " + t.name);
+        });
+        toolsListEl.appendChild(btn);
+      });
+      const current = TOOLS.find((x) => x.id === state.tool) || TOOLS[0];
+      toolCursor.textContent = current.icon;
+      toolCursor.style.fontSize = "34px";
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function spawnFloatingText(clientX, clientY, text) {
+      const el = document.createElement("div");
+      el.className = "floating-pop";
+      el.textContent = text;
+      el.style.left = clientX + "px";
+      el.style.top = clientY + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 860);
+    }
+
+    function spawnBurst(x, y, color = "#fff4d6") {
+      for (let i = 0; i < 7; i++) {
+        const angle = (Math.PI * 2 * i) / 7 + Math.random() * 0.4;
+        const dist = 14 + Math.random() * 18;
+        const c = createSvgEl("circle", {
+          cx: x,
+          cy: y,
+          r: 2.5 + Math.random() * 2.5,
+          fill: color,
+          opacity: "0.95"
+        });
+        fxLayer.appendChild(c);
+        c.animate(
+          [
+            { transform: "translate(0,0) scale(1)", opacity: 1 },
+            { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0.2)`, opacity: 0 }
+          ],
+          { duration: 420, easing: "ease-out" }
+        ).onfinish = () => c.remove();
+      }
+    }
+
+    function resetSkin() {
+      state.pimples = PIMPLE_TEMPLATES.map((p) => ({ ...p, stage: 0, cleaned: false }));
+      state.redness = [];
+      state.patches = [];
+      state.combo = 1;
+      renderAll();
+      showToast("Đã làm mới làn da!");
+    }
+
+    function renderAll() {
+      rednessLayer.innerHTML = "";
+      state.redness.forEach((r) => {
+        rednessLayer.appendChild(
+          createSvgEl("circle", {
+            cx: r.x,
+            cy: r.y,
+            r: r.radius,
+            fill: "#ff7b9c",
+            opacity: r.opacity
+          })
+        );
+      });
+
+      pimplesLayer.innerHTML = "";
+      state.pimples.forEach((p) => {
+        if (p.cleaned) return;
+        const g = createSvgEl("g", { class: "pimple-group", "data-id": p.id });
+
+        const haloColor = p.type === "cystic" ? "#ff6b8b" : "#f2a7b8";
+        g.appendChild(
+          createSvgEl("circle", {
+            cx: p.x,
+            cy: p.y,
+            r: p.r * (p.stage === 1 ? 1.55 : 1.38),
+            fill: haloColor,
+            opacity: p.type === "cystic" ? "0.42" : "0.24"
+          })
+        );
+
+        let coreFill = "#3a353f";
+        if (p.type === "whitehead") coreFill = "#fff7e0";
+        if (p.type === "cystic") coreFill = "#ff4d79";
+        if (p.type === "filament") coreFill = "#e3cb86";
+
+        g.appendChild(
+          createSvgEl("circle", {
+            cx: p.x,
+            cy: p.y,
+            r: p.stage === 1 ? p.r * 0.92 : p.r * 0.72,
+            fill: coreFill,
+            stroke: "rgba(0,0,0,0.12)",
+            "stroke-width": "1.2"
+          })
+        );
+
+        if (p.type === "cystic" && p.stage === 0) {
+          g.appendChild(
+            createSvgEl("circle", {
+              cx: p.x + 1.5,
+              cy: p.y - 1.5,
+              r: p.r * 0.32,
+              fill: "#fff9dc"
+            })
+          );
+        }
+
+        g.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          handlePimpleAction(p, ev.clientX, ev.clientY);
+        });
+
+        pimplesLayer.appendChild(g);
+      });
+
+      patchesLayer.innerHTML = "";
+      state.patches.forEach((pt) => {
+        const star = createSvgEl("polygon", {
+          points: makeStarPoints(pt.x, pt.y, 5, 14, 6.5),
+          fill: "#ffe47a",
+          stroke: "#f5b82e",
+          "stroke-width": "1.5",
+          filter: "url(#softGlow)"
+        });
+        patchesLayer.appendChild(star);
+      });
+
+      updateHud();
+    }
+
+    function makeStarPoints(cx, cy, spikes, outerR, innerR) {
+      let rot = (Math.PI / 2) * 3;
+      const step = Math.PI / spikes;
+      const pts = [];
+      for (let i = 0; i < spikes; i++) {
+        pts.push(`${(cx + Math.cos(rot) * outerR).toFixed(1)},${(cy + Math.sin(rot) * outerR).toFixed(1)}`);
+        rot += step;
+        pts.push(`${(cx + Math.cos(rot) * innerR).toFixed(1)},${(cy + Math.sin(rot) * innerR).toFixed(1)}`);
+        rot += step;
+      }
+      return pts.join(" ");
+    }
+
+    function addRedness(x, y, amount = 0.25) {
+      const existing = state.redness.find((r) => Math.hypot(r.x - x, r.y - y) < 22);
+      if (existing) {
+        existing.opacity = Math.min(0.52, Math.max(0.05, existing.opacity + amount));
+      } else if (amount > 0) {
+        state.redness.push({ x, y, radius: 18, opacity: Math.min(0.45, amount) });
+      }
+    }
+
+    function clearPimple(p, clientX, clientY, label = "POP!") {
+      p.cleaned = true;
+      state.combo = Math.min(8, state.combo + 1);
+      const pts = 100 * state.combo;
+      state.score += pts;
+      addRedness(p.x, p.y, p.type === "cystic" ? 0.34 : 0.16);
+      spawnBurst(p.x, p.y, p.type === "blackhead" ? "#8b7d72" : "#fff7dc");
+      playPop(p.type === "cystic" ? 640 : 480, 0.09, "triangle");
+      spawnFloatingText(clientX, clientY, `${label} +${pts}`);
+      renderAll();
+    }
+
+    function handlePimpleAction(p, clientX, clientY) {
+      toolCursor.classList.add("working");
+      setTimeout(() => toolCursor.classList.remove("working"), 180);
+
+      const t = state.tool;
+      if (t === "extractor") {
+        if (p.type === "cystic" && p.stage === 0) {
+          p.stage = 1;
+          playPop(340, 0.07, "sine");
+          spawnFloatingText(clientX, clientY, "Ép lần 1!");
+          renderAll();
+          return;
+        }
+        clearPimple(p, clientX, clientY, "POP!");
+      } else if (t === "tweezers") {
+        if (p.type === "filament" || p.type === "blackhead" || p.stage === 1) {
+          clearPimple(p, clientX, clientY, "GẮP GỌN!");
+        } else {
+          p.stage = 1;
+          addRedness(p.x, p.y, 0.12);
+          playPop(420, 0.06, "square");
+          spawnFloatingText(clientX, clientY, "Nhô nhân...");
+          renderAll();
+        }
+      } else if (t === "suction") {
+        if (p.type === "blackhead" || p.type === "filament") {
+          clearPimple(p, clientX, clientY, "HÚT SẠCH!");
+        } else {
+          playPop(260, 0.12, "sawtooth");
+          spawnFloatingText(clientX, clientY, "Dùng cây nặn!");
+        }
+      } else if (t === "pad") {
+        applySoothingPad(p.x, p.y, clientX, clientY);
+      } else if (t === "patch") {
+        applyPatch(p.x, p.y, clientX, clientY);
+      }
+    }
+
+    function applySoothingPad(x, y, clientX, clientY) {
+      let healed = false;
+      state.redness.forEach((r) => {
+        if (Math.hypot(r.x - x, r.y - y) < 55) {
+          r.opacity = Math.max(0, r.opacity - 0.25);
+          healed = true;
+        }
+      });
+      state.redness = state.redness.filter((r) => r.opacity > 0.03);
+      state.score += healed ? 60 : 15;
+      playPop(780, 0.09, "sine");
+      spawnBurst(x, y, "#9ce8d6");
+      spawnFloatingText(clientX, clientY, healed ? "Làm dịu +60" : "Sát khuẩn +15");
+      renderAll();
+    }
+
+    function applyPatch(x, y, clientX, clientY) {
+      state.patches.push({ x, y });
+      state.score += 50;
+      playPop(880, 0.08, "triangle");
+      spawnBurst(x, y, "#ffe47a");
+      spawnFloatingText(clientX, clientY, "Dán sao +50");
+      renderAll();
+    }
+
+    function clientToSvg(clientX, clientY) {
+      const pt = faceSvg.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      return pt.matrixTransform(faceSvg.getScreenCTM().inverse());
+    }
+
+    faceBox.addEventListener("click", (ev) => {
+      const pos = clientToSvg(ev.clientX, ev.clientY);
+      if (state.tool === "pad") {
+        applySoothingPad(pos.x, pos.y, ev.clientX, ev.clientY);
+      } else if (state.tool === "patch") {
+        applyPatch(pos.x, pos.y, ev.clientX, ev.clientY);
+      } else if (state.tool === "suction") {
+        const ring = createSvgEl("circle", {
+          cx: pos.x,
+          cy: pos.y,
+          r: 26,
+          class: "suction-ring"
+        });
+        fxLayer.appendChild(ring);
+        setTimeout(() => ring.remove(), 380);
+        playPop(220, 0.14, "sine");
+        let sucked = 0;
+        state.pimples.forEach((p) => {
+          if (!p.cleaned && Math.hypot(p.x - pos.x, p.y - pos.y) < 42 && (p.type === "blackhead" || p.type === "filament")) {
+            p.cleaned = true;
+            sucked++;
+          }
+        });
+        if (sucked > 0) {
+          const pts = sucked * 110 * state.combo;
+          state.score += pts;
+          spawnFloatingText(ev.clientX, ev.clientY, `Hút ${sucked} nốt +${pts}`);
+          renderAll();
+        }
+      }
+    });
+
+    function updateHud() {
+      const total = state.pimples.length || 1;
+      const remain = state.pimples.filter((p) => !p.cleaned).length;
+      const cleanPct = Math.round(((total - remain) / total) * 100);
+
+      document.getElementById("scoreVal").textContent = state.score;
+      document.getElementById("comboVal").textContent = "x" + state.combo;
+      document.getElementById("remainVal").textContent = remain;
+      document.getElementById("cleanBar").style.width = cleanPct + "%";
+      document.getElementById("skinStatusText").textContent = `Độ sạch da: ${cleanPct}%`;
+
+      const mouth = document.getElementById("mouth");
+      const browL = document.getElementById("browLeft");
+      const browR = document.getElementById("browRight");
+      const moodText = document.getElementById("moodText");
+
+      if (cleanPct >= 80) {
+        mouth.setAttribute("d", "M242 390 Q270 416 298 390");
+        browL.setAttribute("d", "M178 260 Q206 248 234 259");
+        browR.setAttribute("d", "M306 259 Q334 248 362 260");
+        moodText.textContent = "Biểu cảm: Rạng rỡ 😄";
+      } else if (cleanPct >= 35) {
+        mouth.setAttribute("d", "M246 396 Q270 404 294 396");
+        browL.setAttribute("d", "M178 264 Q206 254 234 263");
+        browR.setAttribute("d", "M306 263 Q334 254 362 264");
+        moodText.textContent = "Biểu cảm: Dễ chịu 🙂";
+      } else {
+        mouth.setAttribute("d", "M248 402 Q270 388 292 402");
+        browL.setAttribute("d", "M178 268 Q206 258 234 256");
+        browR.setAttribute("d", "M306 256 Q334 258 362 268");
+        moodText.textContent = "Biểu cảm: Nhăn nhẹ 😣";
+      }
+    }
+
+    window.addEventListener("pointermove", (ev) => {
+      const rect = faceBox.getBoundingClientRect();
+      const inside =
+        ev.clientX >= rect.left &&
+        ev.clientX <= rect.right &&
+        ev.clientY >= rect.top &&
+        ev.clientY <= rect.bottom;
+
+      toolCursor.style.display = inside ? "block" : "none";
+      toolCursor.style.left = ev.clientX + "px";
+      toolCursor.style.top = ev.clientY + "px";
+
+      if (state.loupe && inside) {
+        loupeRing.style.display = "block";
+        loupeRing.style.left = ev.clientX + "px";
+        loupeRing.style.top = ev.clientY + "px";
+      } else {
+        loupeRing.style.display = "none";
+      }
+    });
+
+    document.getElementById("loupeBtn").addEventListener("click", (e) => {
+      state.loupe = !state.loupe;
+      e.currentTarget.classList.toggle("active", state.loupe);
+      showToast(state.loupe ? "Đã bật Kính lúp" : "Đã tắt Kính lúp");
+    });
+
+    document.getElementById("soundBtn").addEventListener("click", (e) => {
+      state.sound = !state.sound;
+      e.currentTarget.classList.toggle("active", state.sound);
+      showToast(state.sound ? "Đã bật âm thanh ASMR" : "Đã tắt âm thanh");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", resetSkin);
+
+    renderTools();
+    resetSkin();
+  </script>
+</body>
+</html>
